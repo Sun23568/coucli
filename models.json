@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "default_profile": "neon-helium",
+  "coarse_tiers": ["inherit", "flash_lite", "flash", "pro"],
+  "effort_aliases": {
+    "low": "Low",
+    "低": "Low",
+    "轻": "Low",
+    "medium": "Medium",
+    "med": "Medium",
+    "中": "Medium",
+    "high": "High",
+    "高": "High",
+    "xhigh": "XHigh",
+    "extra": "XHigh",
+    "超高": "XHigh",
+    "极高": "XHigh"
+  },
+  "aliases": {
+    "neon": {
+      "prefix": "Gemini Neon",
+      "default_effort": "High",
+      "allowed_efforts": ["Low", "Medium", "High", "XHigh"]
+    },
+    "helium": {
+      "prefix": "Gemini Helium",
+      "default_effort": "High",
+      "allowed_efforts": ["Low", "Medium", "High", "XHigh"]
+    },
+    "carbon": {
+      "prefix": "Gemini Carbon",
+      "default_effort": "High",
+      "allowed_efforts": ["Low", "Medium", "High"]
+    },
+    "hydrogen": {
+      "prefix": "Gemini Hydrogen",
+      "default_effort": "High",
+      "allowed_efforts": ["Low", "Medium", "High", "XHigh"]
+    },
+    "orch-neon": {
+      "exact": "Orchestrator (Neon)"
+    },
+    "orch-carbon": {
+      "exact": "Orchestrator (Carbon)"
+    }
+  },
+  "profiles": {
+    "inherit": {
+      "description": "全员跟随当前主会话模型（零配置默认）",
+      "default": "inherit"
+    },
+    "neon-helium": {
+      "description": "Neon 调度/裁判/蓝队/盲测，Helium 并行执行辩论、红队与编码",
+      "debater": "Gemini Helium (High)",
+      "judge": "Gemini Neon (High)",
+      "red": "Gemini Helium (High)",
+      "blue": "Gemini Neon (High)",
+      "coder": "Gemini Helium (High)",
+      "qa": "Gemini Neon (High)"
+    },
+    "hetero": {
+      "description": "异构对抗：Neon / Carbon / Helium 三方盲审打破同源盲区，Neon (XHigh) 裁判；写测双模型隔离",
+      "roles": {
+        "architect": "Gemini Neon (High)",
+        "pragmatist": "Gemini Carbon (High)",
+        "devil": "Gemini Helium (High)",
+        "code_path": "Gemini Neon (High)",
+        "state_env": "Gemini Carbon (High)",
+        "contrarian": "Gemini Helium (High)",
+        "user_advocate": "Gemini Helium (High)",
+        "tech_reality": "Gemini Neon (High)",
+        "scope_keeper": "Gemini Carbon (High)",
+        "red_breaker": "Gemini Neon (High)",
+        "red_arch": "Gemini Carbon (High)"
+      },
+      "blue": "Gemini Helium (High)",
+      "judge": "Gemini Neon (XHigh)",
+      "coder": "Gemini Helium (High)",
+      "qa": "Gemini Neon (High)"
+    },
+    "economy": {
+      "description": "省配额/提速：粗档位 flash 并行辩论与编码，pro 裁判与盲测（直走 run_workflow）",
+      "debater": "flash",
+      "red": "flash",
+      "blue": "pro",
+      "judge": "pro",
+      "coder": "flash",
+      "qa": "pro"
+    }
+  }
+}
