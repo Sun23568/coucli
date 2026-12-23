@@ -43,7 +43,7 @@ description: >-
 - **`轻量`**：强制单上下文结构化角色隔离（速度快、省 Token，适合轻量头脑风暴）。
 - **`深度`**：强制启用真正上下文隔离的多 Agent 并行执行。
 - **`详版`**：除默认结论与交锋摘要表外，展开各角色每轮的关键论据与交锋过程。
-- **模型与阵型覆盖**（详见下节）：支持 `阵型=<preset>`（或快捷词 `异构` / `省配额`）及 `模型=<alias>`、`辩手=<alias>`、`裁判=<alias>`、`编码=<alias>`、`测试=<alias>`、`红队=<alias>`、`蓝队=<alias>`（可带思考档位，如 `helium(xhigh)` 或 `helium 高`）。
+- **模型与阵型覆盖**（详见下节）：支持 `阵型=<preset>`（或快捷词 `异构` / `满血` / `省配额`）及 `模型=<alias>`、`辩手=<alias>`、`裁判=<alias>`、`编码=<alias>`、`测试=<alias>`、`红队=<alias>`、`蓝队=<alias>`（可带思考档位，如 `helium(xhigh)` 或 `helium 高`）。
 
 ### 自动轻重分级准则（用户未显式指定 `轻量` / `深度` 时）
 
@@ -60,7 +60,7 @@ description: >-
 ### 3.1 解析优先级（从高到低）
 
 1. **当次指令显式覆盖**：如 `模型=helium`、`辩手=helium(high) 裁判=neon(xhigh)`、`编码=helium 测试=carbon`。
-2. **当次指定预设阵型**：如 `阵型=neon-helium`、`阵型=hetero`（或口语 `异构`）、`阵型=economy`（或口语 `省配额`）。
+2. **当次指定预设阵型**：如 `阵型=neon-helium`、`阵型=hetero`（或口语 `异构`）、`阵型=max`（或口语 `满血`，全员拉满最高思考档位）、`阵型=economy`（或口语 `省配额`）。
 3. **[models.json](./models.json) 中的 `default_profile`**（当前默认 `neon-helium`：Helium 并行执行，Neon 调度并做最终审核）。
 4. **兜底 `inherit`**（全员跟随当前主会话模型）。
 
@@ -138,4 +138,5 @@ description: >-
 ```
 
 - 附加 `详版` 时，在上述结论之后追加「各轮交锋详情」折叠或分节展开。
+- 需要与 `/teamwork` 联动输出并行分片交接包时，使用独立子命令 `@council-teamwork`（位于 [council-teamwork/SKILL.md](./skills/council-teamwork/SKILL.md)）。
 - `互动` 模式在 Round 1 结束时，只输出各角色核心主张对比 + 最尖锐的 2~3 个分歧点，并明确询问用户：“请指出你要加的约束、偏好的方向或要重点拷打的点，我再开第 2 轮互怼。”

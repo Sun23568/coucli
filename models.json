@@ -78,6 +78,26 @@
       "coder": "Gemini Helium (High)",
       "qa": "Gemini Neon (High)"
     },
+    "max": {
+      "description": "满血异构顶配：全员拉满各模型最高思考档位（Neon/Helium XHigh + Carbon High），适合高难度决策、深度审计与快速高价值消耗配额",
+      "roles": {
+        "architect": "Gemini Neon (XHigh)",
+        "pragmatist": "Gemini Carbon (High)",
+        "devil": "Gemini Helium (XHigh)",
+        "code_path": "Gemini Neon (XHigh)",
+        "state_env": "Gemini Carbon (High)",
+        "contrarian": "Gemini Helium (XHigh)",
+        "user_advocate": "Gemini Helium (XHigh)",
+        "tech_reality": "Gemini Neon (XHigh)",
+        "scope_keeper": "Gemini Carbon (High)",
+        "red_breaker": "Gemini Neon (XHigh)",
+        "red_arch": "Gemini Carbon (High)"
+      },
+      "blue": "Gemini Helium (XHigh)",
+      "judge": "Gemini Neon (XHigh)",
+      "coder": "Gemini Helium (XHigh)",
+      "qa": "Gemini Neon (XHigh)"
+    },
     "economy": {
       "description": "省配额/提速：粗档位 flash 并行辩论与编码，pro 裁判与盲测（直走 run_workflow）",
       "debater": "flash",
