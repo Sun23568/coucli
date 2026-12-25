@@ -66,4 +66,4 @@
 ```
 
 - 可选细粒度键：`r1_model`、`r2_model`、`role_models`（角色 ID：`user_advocate` / `tech_reality` / `scope_keeper` / `judge`）。
-- **精确模型名**（默认 `max` 满血异构；附加 **`加GPT`** / **`跨家族`** 时 `scope_keeper` 自动切为外部 `codex/gpt-6.3-astra (medium)`）：按 `SKILL.md` 第 3.3 节走并行 / 混合并发引擎；预设见 `../models.json`。
+- **精确模型名**（默认 `max` 满血异构；附加 **`加GPT`** / **`跨家族`** 时 `scope_keeper` 自动切为外部 `codex/gpt-6.3-astra (high)`）：按 `SKILL.md` 第 3.3 节走并行 / 混合并发引擎；预设见 `../models.json`。

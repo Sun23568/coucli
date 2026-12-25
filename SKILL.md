@@ -60,7 +60,7 @@ description: >-
 ### 3.1 解析优先级（从高到低）
 
 1. **当次指令显式覆盖**：如 `模型=neon`、`辩手=carbon(high) 裁判=neon(xhigh)`、`红队=gpt(high)`、`编码=helium 测试=gpt`。
-2. **当次指定预设阵型**：如 **`加GPT` / `跨家族`**（`阵型=gpt`，在满血 `Neon (XHigh)` + `Carbon (High)` 基础上拉入 `codex/gpt-6.3-astra (medium)`）、`阵型=max`（`满血`）、`阵型=hetero`（`异构`标准档）、`阵型=neon-helium`、`阵型=economy`（`省配额`）。
+2. **当次指定预设阵型**：如 **`加GPT` / `跨家族`**（`阵型=gpt`，在满血 `Neon (XHigh)` + `Carbon (High)` 基础上拉入 `codex/gpt-6.3-astra (high)`）、`阵型=max`（`满血`）、`阵型=hetero`（`异构`标准档）、`阵型=neon-helium`、`阵型=economy`（`省配额`）。
 3. **[models.json](./models.json) 中的 `default_profile`**（当前默认 **`max`**：自动满血异构——全部思考、辩论、评审、裁判与盲测由 `Neon (XHigh)` + `Carbon (High)` 拉满执行，`Helium (XHigh)` 仅负责 `#写测` 编码落地；默认保持纯 Antigravity 零外部依赖，仅在附带 `加GPT` / `跨家族` 或单角色指定 `gpt` 时拉起外部 ChatGPT）。
 4. **兜底 `inherit`**（全员跟随当前主会话模型）。
 
@@ -69,7 +69,7 @@ description: >-
 **常用短别名映射**（完整表与合法思考档位以 [models.json](./models.json) 为准，例如 `carbon` 最高只到 `High`，不可凭空拼接 `XHigh`）：
 - `neon` → `Gemini Neon (High)` | `helium` → `Gemini Helium (High)` | `carbon` → `Gemini Carbon (High)` | `hydrogen` → `Gemini Hydrogen (High)`
 - `orch-neon` → `Orchestrator (Neon)` | `orch-carbon` → `Orchestrator (Carbon)`
-- `gpt` / `codex` / `astra` → 外部 **`codex/gpt-6.3-astra (medium)`**（默认中等推理 `medium`，可显式传 `low`/`medium`/`high`/`xhigh`/`max`/`ultra`）
+- `gpt` / `codex` / `astra` → 外部 **`codex/gpt-6.3-astra (high)`**（默认高推理 `high`，可显式传 `low`/`medium`/`high`/`xhigh`/`max`/`ultra`）
 - 粗档位（全引擎通用）：`inherit` / `flash_lite` / `flash` / `pro`
 
 ### 3.2 按模型粒度自动选引擎（Antigravity + 外部 GPT 混合路由）
@@ -78,7 +78,7 @@ description: >-
 | :--- | :--- | :--- |
 | **全部属于粗档位**（`inherit` / `flash_lite` / `flash` / `pro`） | **Antigravity `run_workflow`**（[council_runner.py](./scripts/council_runner.py)） | 支持分角色/分阶段传 `r1_model`、`r2_model`、`judge_model`、`coder_model`、`qa_model`、`red_model`、`blue_model`、`role_models`，带 `with_budget` 护栏与阶段卡片 |
 | **仅含 Antigravity 精确模型名**（如 `Gemini Neon (XHigh)`、`Gemini Carbon (High)`、编码位 `Gemini Helium (High)`） | **并行 `invoke_subagent` 引擎** | `run_workflow` 仅支持粗档位；**精确模型路由必须走 `invoke_subagent`**，才能确保主会话真正拉起目标精确模型 |
-| **包含外部模型**（如 `codex/gpt-6.3-astra (medium)`，通过 `加GPT` / `跨家族` 或 `=gpt` 触发） | **混合并发引擎**（内部 `invoke_subagent` + 外部 Paseo MCP / [external_agent.py](./scripts/external_agent.py)） | 同一轮内并发拉起内部 Gemini 子 Agent 与外部 GPT Agent：Paseo 会话内优先用 Paseo MCP `create_agent`（`provider: "codex/gpt-6.3-astra"`, `settings: {"thinkingOptionId": "medium"}`, `notifyOnFinish: true`）；非 Paseo 会话通过 `run_command`（`WaitMsBeforeAsync: 500`, `BypassSandbox: true`）异步后台执行 [external_agent.py](./scripts/external_agent.py)（优先 `codex exec -s read-only --ephemeral`，无 `codex` 时自动尝试本地 `paseo` daemon） |
+| **包含外部模型**（如 `codex/gpt-6.3-astra (high)`，通过 `加GPT` / `跨家族` 或 `=gpt` 触发） | **混合并发引擎**（内部 `invoke_subagent` + 外部 Paseo MCP / [external_agent.py](./scripts/external_agent.py)） | 同一轮内并发拉起内部 Gemini 子 Agent 与外部 GPT Agent：Paseo 会话内优先用 Paseo MCP `create_agent`（`provider: "codex/gpt-6.3-astra"`, `settings: {"thinkingOptionId": "high"}`, `notifyOnFinish: true`）；非 Paseo 会话通过 `run_command`（`WaitMsBeforeAsync: 500`, `BypassSandbox: true`）异步后台执行 [external_agent.py](./scripts/external_agent.py)（优先 `codex exec -s read-only --ephemeral`，无 `codex` 时自动尝试本地 `paseo` daemon） |
 | **其他客户端**（无 `run_workflow` / `invoke_subagent`） | **通用并行子 Agent 工具**（`spawn_agent` / `Agent` / `Task`） | 按宿主支持的模型参数透传；若宿主不支持选模型，触发下方防静默降级红线 |
 
 ### 3.3 并行 `invoke_subagent` 与混合并发编排
@@ -96,7 +96,7 @@ description: >-
      - **非 Paseo 会话（终端 / `agy` CLI）**：将自包含 Prompt 写入临时文件，通过 `run_command`（`WaitMsBeforeAsync: 500`, `BypassSandbox: true`）异步启动：
        ```bash
        python3 <council-skill-dir>/scripts/external_agent.py \
-         --provider codex --model gpt-6.3-astra --effort medium \
+         --provider codex --model gpt-6.3-astra --effort high \
          --role "<角色>" --cwd "<当前仓库路径>" \
          --prompt-file "<prompt.txt>" --output-file "<out.md>"
        ```
@@ -107,8 +107,8 @@ description: >-
    - 外部 GPT 角色在 Paseo MCP 中用 `send_agent_prompt` 复用会话，在 CLI 模式用 `external_agent.py` 注入完整简报 + 自身 R1 + 对手 R1 并发发起新一轮只读互审。
    - 若启用 `互动`：在 Round 1 收齐后暂停汇报摘要，等用户点评/加约束后再发起 Round 2。
 3. **Round 3（独立裁判与源码核实）**：使用 `judge` 槽位指定的精确模型（默认 `"Gemini Neon (XHigh)"`）新拉起 1 个裁判 `invoke_subagent` 对照源码核实争议并做最终裁决（若用户指定 `裁判=gpt` 则路由外部 GPT 通道；与当前主会话模型一致且未要求独立会话时也可由主会话严格按裁判纪律直接裁决）。
-4. **`写测分离`（双盲并行 + 归因打回）**：并发拉起 `Coder`（如 `Gemini Helium (XHigh)`）与 `Blind QA`（默认 `Gemini Neon (XHigh)`；`加GPT` 时为 `codex/gpt-6.3-astra (medium)`），提示词严禁互读/互写对方文件，均以完整文件内容返回，由主协调者审校落盘、跑真测试，失败时按归因打回对应角色。
-5. **透明披露**：在最终回复标题行或摘要中列出实际使用的模型映射（例如 `模型：architect/judge=Gemini Neon (XHigh) · pragmatist=Gemini Carbon (High) · devil=codex/gpt-6.3-astra (medium)`）。
+4. **`写测分离`（双盲并行 + 归因打回）**：并发拉起 `Coder`（如 `Gemini Helium (XHigh)`）与 `Blind QA`（默认 `Gemini Neon (XHigh)`；`加GPT` 时为 `codex/gpt-6.3-astra (high)`），提示词严禁互读/互写对方文件，均以完整文件内容返回，由主协调者审校落盘、跑真测试，失败时按归因打回对应角色。
+5. **透明披露**：在最终回复标题行或摘要中列出实际使用的模型映射（例如 `模型：architect/judge=Gemini Neon (XHigh) · pragmatist=Gemini Carbon (High) · devil=codex/gpt-6.3-astra (high)`）。
 
 ### 3.4 跨客户端降级优先级与防静默偷换红线
 

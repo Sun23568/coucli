@@ -107,7 +107,7 @@ git clone https://github.com/Sun23568/coucli.git ~/.agents/skills/council
   - `需求挑刺` / `#需求`
   - `写测分离` / `#写测`
   - `红蓝评审` / `#评审`
-- **常用修饰词**（可叠加）：`互动`、`轻量`、`深度`、`详版`、**`加GPT` / `跨家族`**（拉入 `codex/gpt-6.3-astra (medium)`）、`异构`、`满血`、`省配额`
+- **常用修饰词**（可叠加）：`互动`、`轻量`、`深度`、`详版`、**`加GPT` / `跨家族`**（拉入 `codex/gpt-6.3-astra (high)`）、`异构`、`满血`、`省配额`
 - **临时换模型**：如 `辩手=carbon(high) 裁判=neon(xhigh)`、`红队=gpt(high)`、`编码=helium 测试=gpt`、`阵型=gpt`、`阵型=inherit`
 
 ## 换电脑必看：默认模型配置

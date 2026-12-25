@@ -71,5 +71,5 @@
 ```
 
 - 可选细粒度键：`r1_model`、`r2_model`、`role_models`（如 `{"architect": "pro", "pragmatist": "flash", "devil": "flash"}`）。
-- **精确模型名（默认 `max` 满血异构）**：按 `SKILL.md` 第 3.3 节走并行 `invoke_subagent` 引擎（`architect`/`devil`/`judge` 用 `Neon (XHigh)`，`pragmatist` 用 `Carbon (High)`）；附加 **`加GPT`** / **`跨家族`** 时自动切入混合并发引擎，把 `devil` 切换为外部 **`codex/gpt-6.3-astra (medium)`** 参与盲写与交叉互审；预设见 `../models.json`。
+- **精确模型名（默认 `max` 满血异构）**：按 `SKILL.md` 第 3.3 节走并行 `invoke_subagent` 引擎（`architect`/`devil`/`judge` 用 `Neon (XHigh)`，`pragmatist` 用 `Carbon (High)`）；附加 **`加GPT`** / **`跨家族`** 时自动切入混合并发引擎，把 `devil` 切换为外部 **`codex/gpt-6.3-astra (high)`** 参与盲写与交叉互审；预设见 `../models.json`。
 - `互动` 模式：先跑 `stage: "round1"` → 展示摘要并等用户回复 → 将用户回复填入 `user_feedback`，再跑 `stage: "round2"`（传入 `round1_outputs`）→ 跑 `stage: "judge"`（或 `round2_and_judge`）。

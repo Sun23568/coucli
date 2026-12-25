@@ -62,4 +62,4 @@
 ```
 
 - 可选细粒度键：`role_models`（角色 ID：`red_breaker` / `red_arch` / `blue_defender` / `judge`）。
-- **精确模型名**（默认 `max` 满血异构；附加 **`加GPT`** / **`跨家族`** 时 `red_breaker` 自动切为外部 `codex/gpt-6.3-astra (medium)`，与 `Carbon (High)` 组成跨家族双红队）：按 `SKILL.md` 第 3.3 节走并行 / 混合并发引擎；预设见 `../models.json`。
+- **精确模型名**（默认 `max` 满血异构；附加 **`加GPT`** / **`跨家族`** 时 `red_breaker` 自动切为外部 `codex/gpt-6.3-astra (high)`，与 `Carbon (High)` 组成跨家族双红队）：按 `SKILL.md` 第 3.3 节走并行 / 混合并发引擎；预设见 `../models.json`。

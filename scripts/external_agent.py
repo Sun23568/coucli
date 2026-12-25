@@ -2,7 +2,7 @@
 """
 External read-only agent bridge for Council (Codex / ChatGPT via codex exec or Paseo CLI).
 
-Used when a Council role resolves to an external model (e.g. `codex/gpt-6.3-astra (medium)`)
+Used when a Council role resolves to an external model (e.g. `codex/gpt-6.3-astra (high)`)
 outside a Paseo MCP session. Inside a Paseo MCP session, prefer native `create_agent` /
 `send_agent_prompt` directly.
 
@@ -289,7 +289,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Council external read-only agent bridge (Codex / Paseo)")
     parser.add_argument("--provider", default="codex", help="External provider prefix (default: codex)")
     parser.add_argument("--model", default="gpt-6.3-astra", help="Model slug (default: gpt-6.3-astra)")
-    parser.add_argument("--effort", default="medium", help="Reasoning effort (default: medium)")
+    parser.add_argument("--effort", default="high", help="Reasoning effort (default: high)")
     parser.add_argument("--role", default="外部跨家族评审", help="Role title for labeling")
     parser.add_argument("--cwd", default=os.getcwd(), help="Working directory for read-only repo inspection")
     parser.add_argument("--backend", choices=["auto", "codex", "paseo"], default="auto")
