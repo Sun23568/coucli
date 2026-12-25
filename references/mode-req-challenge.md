@@ -44,8 +44,8 @@
 
 ## 3. 轻重分级建议
 
-- **纯口头想法 / 轻量功能讨论**：默认可用 `轻量` 模式秒出挑刺报告，快速对齐思路；
-- **涉及现有大型代码库 / 多模块联动需求**：自动切 `深度` 模式，让 `tech_reality` 真实读代码核对约束后再挑刺。
+- **默认深度（满血异构）**：默认随 `max` 阵型启动 `Neon (XHigh)` + `Carbon (High)` 多 Agent 盲审，允许 `tech_reality` 真实读代码核对约束后再挑刺；
+- **纯口头极速头脑风暴**：如需单上下文快速过一遍，显式加 `轻量` 即可。
 
 ### 调用参数映射
 
@@ -66,4 +66,4 @@
 ```
 
 - 可选细粒度键：`r1_model`、`r2_model`、`role_models`（角色 ID：`user_advocate` / `tech_reality` / `scope_keeper` / `judge`）。
-- **精确模型名**（如 `neon-helium` 或 `hetero` 异构需求挑刺）：按 `SKILL.md` 第 3.3 节切到并行 `invoke_subagent` 引擎；预设见 `../models.json`。
+- **精确模型名**（默认 `max` 满血异构；附加 **`加GPT`** / **`跨家族`** 时 `scope_keeper` 自动切为外部 `codex/gpt-6.3-astra (medium)`）：按 `SKILL.md` 第 3.3 节走并行 / 混合并发引擎；预设见 `../models.json`。

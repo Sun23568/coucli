@@ -19,7 +19,7 @@
                       │
                       ▼
         ┌──────────────────────────┐
-        │ ② 多个 Helium 同时干活   │  ← 彼此看不见，防止抄答案
+        │ ② Neon/Carbon 满血思考   │  ← 彼此看不见，防止抄答案
         │  [A]  [B]  [C] 并行一起跑│
         └─────────────┬────────────┘
                       │
@@ -31,7 +31,7 @@
                       │
                       ▼
         ┌──────────────────────────┐
-        │ ④ Neon 当裁判拍板审核    │  ← 去掉废话，选出最优解
+        │ ④ Neon(XHigh) 裁判拍板   │  ← 去掉废话，选出最优解
         └─────────────┬────────────┘
                       │
                       ▼
@@ -57,7 +57,7 @@
 ### 与 `/teamwork` 三段式联动（独立命令 `@council-teamwork`）
 
 ```text
-  ① @council-teamwork #方案    → 多视角对抗定方案（默认 neon-helium，可加 异构/满血）+ 生成分片交接包与 /teamwork 命令
+  ① @council-teamwork #方案    → 多视角对抗定方案（默认 max 满血异构，可按需降档）+ 生成分片交接包与 /teamwork 命令
                 │
                 ▼
   ② 复制发送 /teamwork ...      → 平台代理团队按分片并行改代码、补单测、跑验收
@@ -100,24 +100,24 @@ git clone https://github.com/Sun23568/coucli.git ~/.agents/skills/council
 ## 日常怎么触发
 
 - **日常对抗（独立纯净，零误触）**：`@council <你的任务>`（不写模式会自动判断）
-- **联动 `/teamwork`（独立命令）**：`@council-teamwork <你的大任务>`（默认同样走 `neon-helium`，支持叠加 `#方案`/`#评审`/`#需求`/`#排错`/`#写测` 与 `异构`/`满血`/`省配额`）
+- **联动 `/teamwork`（独立命令）**：`@council-teamwork <你的大任务>`（默认同样走 `max` 满血异构，支持叠加 `#方案`/`#评审`/`#需求`/`#排错`/`#写测` 与 `加GPT`/`跨家族`/`异构`/`省配额`）
 - **指定模式（双轨触发词）**：
   - `方案对抗` / `#方案`
   - `找问题` / `#排错`
   - `需求挑刺` / `#需求`
   - `写测分离` / `#写测`
   - `红蓝评审` / `#评审`
-- **常用修饰词**（可叠加）：`互动`、`轻量`、`深度`、`详版`、`异构`、`满血`、`省配额`
-- **临时换模型**：如 `辩手=helium(high) 裁判=neon(xhigh)`、`编码=helium 测试=carbon`、`阵型=max`、`阵型=inherit`
+- **常用修饰词**（可叠加）：`互动`、`轻量`、`深度`、`详版`、**`加GPT` / `跨家族`**（拉入 `codex/gpt-6.3-astra (medium)`）、`异构`、`满血`、`省配额`
+- **临时换模型**：如 `辩手=carbon(high) 裁判=neon(xhigh)`、`红队=gpt(high)`、`编码=helium 测试=gpt`、`阵型=gpt`、`阵型=inherit`
 
 ## 换电脑必看：默认模型配置
 
-默认阵型在 `models.json` 中设为 `neon-helium`（Helium 并行执行，Neon 调度/终审/盲测）：
+默认阵型在 `models.json` 中设为 `max`（自动满血异构：`Neon (XHigh)` + `Carbon (High)` 承担全部思考/辩论/评审/裁判/盲测，`Helium (XHigh)` 仅负责 `#写测` 编码干活）：
 
-- 另一台电脑**也有 Neon 和 Helium**：直接开用，不用改任何文件。
-- 另一台电脑**没有 Neon/Helium，或装在其他 AI 工具里**：打开 `models.json` 第 3 行，把：
+- 另一台电脑**也有 Neon、Carbon 和 Helium**：直接开用，不用改任何文件。
+- 另一台电脑**没有这些精确模型，或装在其他 AI 工具里**：打开 `models.json` 第 3 行，把：
   ```json
-  "default_profile": "neon-helium"
+  "default_profile": "max"
   ```
   改成 `"inherit"`（跟着那边当前模型跑）或 `"economy"`（省配额模式）。
 
@@ -138,5 +138,6 @@ council/
 │   ├── mode-red-blue-review.md
 │   └── teamwork-handoff.md      # /teamwork 双向接力与内嵌纪律协议
 └── scripts/
-    └── council_runner.py        # Antigravity run_workflow 粗档位编排器
+    ├── council_runner.py        # Antigravity run_workflow 粗档位编排器
+    └── external_agent.py        # 外部 ChatGPT/Codex 只读并发桥接（codex exec / paseo）
 ```

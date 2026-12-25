@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "default_profile": "neon-helium",
+  "default_profile": "max",
   "coarse_tiers": ["inherit", "flash_lite", "flash", "pro"],
   "effort_aliases": {
     "low": "Low",
@@ -42,6 +42,30 @@
     },
     "orch-carbon": {
       "exact": "Orchestrator (Carbon)"
+    },
+    "gpt": {
+      "engine": "external",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "paseo_profile": "gpt-reviewer",
+      "default_effort": "medium",
+      "allowed_efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]
+    },
+    "codex": {
+      "engine": "external",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "paseo_profile": "gpt-reviewer",
+      "default_effort": "medium",
+      "allowed_efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]
+    },
+    "astra": {
+      "engine": "external",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "paseo_profile": "gpt-reviewer",
+      "default_effort": "medium",
+      "allowed_efforts": ["low", "medium", "high", "xhigh", "max", "ultra"]
     }
   },
   "profiles": {
@@ -50,53 +74,74 @@
       "default": "inherit"
     },
     "neon-helium": {
-      "description": "Neon 调度/裁判/蓝队/盲测，Helium 并行执行辩论、红队与编码",
-      "debater": "Gemini Helium (High)",
+      "description": "思考与执行分离：Neon 承担全部思考、辩论、评审、裁判与盲测，Helium 仅负责 #写测 编码落地",
+      "debater": "Gemini Neon (High)",
       "judge": "Gemini Neon (High)",
-      "red": "Gemini Helium (High)",
+      "red": "Gemini Neon (High)",
       "blue": "Gemini Neon (High)",
       "coder": "Gemini Helium (High)",
       "qa": "Gemini Neon (High)"
     },
     "hetero": {
-      "description": "异构对抗：Neon / Carbon / Helium 三方盲审打破同源盲区，Neon (XHigh) 裁判；写测双模型隔离",
+      "description": "异构思考对抗：Neon + Carbon 跨模型盲审与红蓝评审，Neon (XHigh) 独立裁决；Helium 仅负责 #写测 编码落地",
       "roles": {
         "architect": "Gemini Neon (High)",
         "pragmatist": "Gemini Carbon (High)",
-        "devil": "Gemini Helium (High)",
+        "devil": "Gemini Neon (High)",
         "code_path": "Gemini Neon (High)",
         "state_env": "Gemini Carbon (High)",
-        "contrarian": "Gemini Helium (High)",
-        "user_advocate": "Gemini Helium (High)",
+        "contrarian": "Gemini Neon (High)",
+        "user_advocate": "Gemini Carbon (High)",
         "tech_reality": "Gemini Neon (High)",
         "scope_keeper": "Gemini Carbon (High)",
         "red_breaker": "Gemini Neon (High)",
         "red_arch": "Gemini Carbon (High)"
       },
-      "blue": "Gemini Helium (High)",
+      "blue": "Gemini Neon (High)",
       "judge": "Gemini Neon (XHigh)",
       "coder": "Gemini Helium (High)",
       "qa": "Gemini Neon (High)"
     },
     "max": {
-      "description": "满血异构顶配：全员拉满各模型最高思考档位（Neon/Helium XHigh + Carbon High），适合高难度决策、深度审计与快速高价值消耗配额",
+      "description": "满血思考顶配：全部思考、辩论、评审与裁判由 Neon (XHigh) + Carbon (High) 拉满执行，Helium (XHigh) 仅负责 #写测 编码落地",
       "roles": {
         "architect": "Gemini Neon (XHigh)",
         "pragmatist": "Gemini Carbon (High)",
-        "devil": "Gemini Helium (XHigh)",
+        "devil": "Gemini Neon (XHigh)",
         "code_path": "Gemini Neon (XHigh)",
         "state_env": "Gemini Carbon (High)",
-        "contrarian": "Gemini Helium (XHigh)",
-        "user_advocate": "Gemini Helium (XHigh)",
+        "contrarian": "Gemini Neon (XHigh)",
+        "user_advocate": "Gemini Carbon (High)",
         "tech_reality": "Gemini Neon (XHigh)",
         "scope_keeper": "Gemini Carbon (High)",
         "red_breaker": "Gemini Neon (XHigh)",
         "red_arch": "Gemini Carbon (High)"
       },
-      "blue": "Gemini Helium (XHigh)",
+      "blue": "Gemini Neon (XHigh)",
       "judge": "Gemini Neon (XHigh)",
       "coder": "Gemini Helium (XHigh)",
       "qa": "Gemini Neon (XHigh)"
+    },
+    "gpt": {
+      "description": "跨家族真异构（关键词 加GPT / 跨家族 触发）：在满血 Neon (XHigh) + Carbon (High) 基础上拉入 ChatGPT codex/gpt-6.3-astra (medium) 参与盲写对抗、交叉互审、红队破坏与契约盲测；Helium (XHigh) 仅负责 #写测 编码落地",
+      "triggers": ["加GPT", "加gpt", "跨家族", "阵型=gpt", "阵型=cross"],
+      "roles": {
+        "architect": "Gemini Neon (XHigh)",
+        "pragmatist": "Gemini Carbon (High)",
+        "devil": "codex/gpt-6.3-astra (medium)",
+        "code_path": "Gemini Neon (XHigh)",
+        "state_env": "Gemini Carbon (High)",
+        "contrarian": "codex/gpt-6.3-astra (medium)",
+        "user_advocate": "Gemini Carbon (High)",
+        "tech_reality": "Gemini Neon (XHigh)",
+        "scope_keeper": "codex/gpt-6.3-astra (medium)",
+        "red_breaker": "codex/gpt-6.3-astra (medium)",
+        "red_arch": "Gemini Carbon (High)"
+      },
+      "blue": "Gemini Neon (XHigh)",
+      "judge": "Gemini Neon (XHigh)",
+      "coder": "Gemini Helium (XHigh)",
+      "qa": "codex/gpt-6.3-astra (medium)"
     },
     "economy": {
       "description": "省配额/提速：粗档位 flash 并行辩论与编码，pro 裁判与盲测（直走 run_workflow）",

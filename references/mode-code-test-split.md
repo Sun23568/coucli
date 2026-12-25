@@ -89,4 +89,4 @@
 }
 ```
 
-- **精确模型名（强烈推荐，消除同源盲区）**：如 `编码=helium 测试=neon`（见 `../models.json` 的 `neon-helium` / `hetero` 预设），按 `SKILL.md` 第 3.3 节并发调用两次 `invoke_subagent`，各自传入对应的 `Model`，并通过 `send_message` 执行失败归因打回循环。
+- **精确模型名（强烈推荐，消除同源盲区）**：默认 `max` 满血预设即 `Helium (XHigh)` 编码 + `Neon (XHigh)` 盲测；附加 **`加GPT`** / **`跨家族`** 时 `qa` 自动切为外部 **`codex/gpt-6.3-astra (medium)`**（跨家族盲测），按 `SKILL.md` 第 3.3 节并发拉起并执行失败归因打回循环。
