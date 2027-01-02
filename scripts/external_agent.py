@@ -2,7 +2,7 @@
 """
 External read-only agent bridge for Council (Codex / ChatGPT via codex exec or Paseo CLI).
 
-Used when a Council role resolves to an external model (e.g. `codex/gpt-6.3-astra (high)`)
+Used when a Council role resolves to an external model (e.g. `codex/gpt-6.3-astra (ultra)`)
 outside a Paseo MCP session. Inside a Paseo MCP session, prefer native `create_agent` /
 `send_agent_prompt` directly.
 
@@ -38,10 +38,17 @@ READ_ONLY_FOOTER = (
 )
 
 def _extra_bin_dirs() -> List[str]:
+    home = Path.home()
     dirs = [
-        str(Path.home() / ".local" / "bin"),
+        str(home / ".local" / "bin"),
+        str(home / ".npm-global" / "bin"),
+        str(home / ".volta" / "bin"),
+        str(home / ".bun" / "bin"),
+        str(home / ".fnm" / "current" / "bin"),
+        "/opt/homebrew/bin",
         "/usr/local/bin",
     ]
+    dirs.extend(sorted(glob.glob(str(home / ".nvm" / "versions" / "node" / "*" / "bin")), reverse=True))
     dirs.extend(sorted(glob.glob("/opt/node*/bin")))
     return dirs
 
@@ -289,7 +296,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Council external read-only agent bridge (Codex / Paseo)")
     parser.add_argument("--provider", default="codex", help="External provider prefix (default: codex)")
     parser.add_argument("--model", default="gpt-6.3-astra", help="Model slug (default: gpt-6.3-astra)")
-    parser.add_argument("--effort", default="high", help="Reasoning effort (default: high)")
+    parser.add_argument("--effort", default="ultra", help="Reasoning effort (default: ultra)")
     parser.add_argument("--role", default="外部跨家族评审", help="Role title for labeling")
     parser.add_argument("--cwd", default=os.getcwd(), help="Working directory for read-only repo inspection")
     parser.add_argument("--backend", choices=["auto", "codex", "paseo"], default="auto")
@@ -345,9 +352,13 @@ def main() -> int:
     returned_session_id = args.session_id
     try:
         if backend == "codex":
+            # The local ChatGPT catalog lists Astra under its provider-qualified ID.
+            codex_model = args.model
+            if args.provider == "codex" and args.model == "gpt-6.3-astra":
+                codex_model = "codex/gpt-6.3-astra"
             rc, stdout, stderr = run_codex(
                 codex_bin=str(diag["codex_bin"]),
-                model=args.model,
+                model=codex_model,
                 effort=effort,
                 cwd=args.cwd,
                 prompt_text=prompt_text,

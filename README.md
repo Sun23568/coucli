@@ -1,143 +1,66 @@
-# council — 多 Agent 对抗与协作 Skill
+# council — 极简多模型圆桌与双轨协作 Skill（Gemini & Codex）
 
-在 AI 对话里敲 `@council`（或中文触发词），自动拉开多个独立视角并行协作、互相挑刺、再由裁判审核拍板，把复杂决策、排错和写测做得更稳。
+在对话里敲 `@council`（或快捷触发词），围绕日常最高频的 **思路优化、出需求、做需求（编码与单测双轨隔离）和改 Bug** 四个场景，用**无刻板人设、无挑刺 KPI、实证优先**的方式真正发挥每个模型的能力。
 
-## 一图看懂流程
-
-```text
-   你发一句话：@council 帮我设计缓存方案
-                      │
-                      ▼
-        ┌──────────────────────────┐
-        │   ① 看你想开哪种“会”     │
-        │  · 方案对抗（吵出好方案）│
-        │  · 找问题  （多路查 Bug）│
-        │  · 需求挑刺（先砍伪需求）│
-        │  · 红蓝评审（找代码毛病）│
-        │  · 写测分离（写和测分开）│
-        └─────────────┬────────────┘
-                      │
-                      ▼
-        ┌──────────────────────────┐
-        │ ② Neon/Carbon 满血思考   │  ← 彼此看不见，防止抄答案
-        │  [A]  [B]  [C] 并行一起跑│
-        └─────────────┬────────────┘
-                      │
-                      ▼
-        ┌──────────────────────────┐
-        │ ③ 互相挑刺 / 质证        │  ← 禁用客套话，专门找对方漏洞
-        │  (加“互动”会停下来等你)  │
-        └─────────────┬────────────┘
-                      │
-                      ▼
-        ┌──────────────────────────┐
-        │ ④ Neon(XHigh) 裁判拍板   │  ← 去掉废话，选出最优解
-        └─────────────┬────────────┘
-                      │
-                      ▼
-         给你一份精简结论 + 争吵摘要表
-```
-
-### 写测分离（写代码和写测试分开）
+## 四大核心模式
 
 ```text
-             先定好“功能要求”
-              ┌─────┴─────┐
-              ▼           ▼
-       Helium 写代码   Neon 盲写测试（不让它看代码）
-              └─────┬─────┘
-                    ▼
-              真跑一遍测试
-           ┌────────┴────────┐
-         全通过             有报错
-           ▼                 ▼
-       直接交付     打回让 Helium 修代码（不准改测试放水）
+① 思路优化 / 方案（#思路 / #方案）
+   自由盲答（零人设） → 匿名同行互评（吸收亮点，无硬伤不硬凑） → 主席综合
+
+② 出需求（#需求 / 出需求）
+   起草 1 页纸 Spec（完整保留原始需求限制） → 独立压力审视 → 收敛即停
+
+③ 做需求 + 独立写单测 / 盲审（#做需求 / #写测 / #评审）
+   写方案 ──┬── 技术实现方案 ─────────────▶ 独立编码（不写单测）
+            └── 最小公开接口签名 + 原始需求 ─▶ 独立单测（不看方案、不看代码！）
+                              │
+                              ▼
+                     真跑测试 + 归因闭环（能抓出实现 Bug 与方案漏需求！）
+                              │
+                              ▼
+                   可选 Fresh-Eyes 无记忆盲审（无真缺陷直接 PASS）
+
+④ 改 Bug / 排错（#排错 / #bug / 改bug）
+   多技术切面并行给根因假设 + 最小验证命令 → 真跑命令/复现单测证伪 → 最小修复 + 回归测试
 ```
 
-### 与 `/teamwork` 三段式联动（独立命令 `@council-teamwork`）
+## 默认模型策略（Gemini & Codex）
 
-```text
-  ① @council-teamwork #方案    → 多视角对抗定方案（默认 max 满血异构，可按需降档）+ 生成分片交接包与 /teamwork 命令
-                │
-                ▼
-  ② 复制发送 /teamwork ...      → 平台代理团队按分片并行改代码、补单测、跑验收
-                │
-                ▼
-  ③ @council #评审              → 独立红蓝终审验收，防回归与越权漏网
-```
+- **默认不跨端（`inherit`）**：在 Antigravity 里只用当前 Gemini 模型，在 Codex 里只用当前 Codex 模型；每个角色依然严格保持独立上下文隔离。
+- **按需显式开启异构 / 跨家族**：
+  - `异构` / `双Gemini`：AGY 内启用 `Gemini Neon` + `Gemini Carbon` + `Gemini Helium`
+  - `跨家族` / `加Codex` / `加GPT`：Gemini 与 Codex 平等跨家族协作（自由提案、跨家族审 Spec、Gemini 写代码 ↔ Codex 写单测/盲审、并行排错）
+  - `满血`：AGY 内全员高思考档位（`Neon XHigh` + `Carbon High` + `Helium XHigh`）
+  - `省配额`：`flash` + `pro`
+  - **单角色覆写**：如 `方案=neon 编码=helium 单测=codex`、`审查=codex`
 
-## 另一台电脑怎么安装
+## 常用触发示例
 
-### Windows（PowerShell）
-
-```powershell
-git clone https://github.com/Sun23568/coucli.git "$env:USERPROFILE\.agents\skills\council"
-```
-
-### macOS / Linux
-
-```bash
-git clone https://github.com/Sun23568/coucli.git ~/.agents/skills/council
-```
-
-装好后**新开一个对话**，输入 `@cou` 即可选中 `council`。  
-以后更新只需在那个目录里执行 `git pull`。
-
-### 同步启用第二个命令 `@council-teamwork`
-
-本仓库内置子命令 `skills/council-teamwork/SKILL.md`。在全局 `~/.gemini/config/skills.json`（或项目 `.agents/skills.json`）的 `entries` 中添加一行路径指向本仓库的 `skills` 目录，即可在输入框同时通过 `@cou` 选中 `@council` 和 `@council-teamwork`：
-
-```json
-{
-  "entries": [
-    { "path": "~/.gemini/config/skills/council/skills" }
-  ]
-}
-```
-
-> 如果只想给某个项目单独用，克隆到该项目的 `.agents/skills/council` 目录并在 `.agents/skills.json` 中指向 `.agents/skills/council/skills` 即可。
-
-## 日常怎么触发
-
-- **日常对抗（独立纯净，零误触）**：`@council <你的任务>`（不写模式会自动判断）
-- **联动 `/teamwork`（独立命令）**：`@council-teamwork <你的大任务>`（默认同样走 `max` 满血异构，支持叠加 `#方案`/`#评审`/`#需求`/`#排错`/`#写测` 与 `加GPT`/`跨家族`/`异构`/`省配额`）
-- **指定模式（双轨触发词）**：
-  - `方案对抗` / `#方案`
-  - `找问题` / `#排错`
-  - `需求挑刺` / `#需求`
-  - `写测分离` / `#写测`
-  - `红蓝评审` / `#评审`
-- **常用修饰词**（可叠加）：`互动`、`轻量`、`深度`、`详版`、**`加GPT` / `跨家族`**（拉入 `codex/gpt-6.3-astra (high)`）、`异构`、`满血`、`省配额`
-- **临时换模型**：如 `辩手=carbon(high) 裁判=neon(xhigh)`、`红队=gpt(high)`、`编码=helium 测试=gpt`、`阵型=gpt`、`阵型=inherit`
-
-## 换电脑必看：默认模型配置
-
-默认阵型在 `models.json` 中设为 `max`（自动满血异构：`Neon (XHigh)` + `Carbon (High)` 承担全部思考/辩论/评审/裁判/盲测，`Helium (XHigh)` 仅负责 `#写测` 编码干活）：
-
-- 另一台电脑**也有 Neon、Carbon 和 Helium**：直接开用，不用改任何文件。
-- 另一台电脑**没有这些精确模型，或装在其他 AI 工具里**：打开 `models.json` 第 3 行，把：
-  ```json
-  "default_profile": "max"
-  ```
-  改成 `"inherit"`（跟着那边当前模型跑）或 `"economy"`（省配额模式）。
+- `@council #思路 帮我优化这个缓存和队列设计`
+- `@council #思路 跨家族 比较这两种插件架构`
+- `@council #需求 互动 我想做一个支持断点续传的导入功能`
+- `@council #做需求 实现优惠券核销逻辑（保留原始限制：不可叠加、过期不可用、并发防重）`
+- `@council #评审 审查当前分支的 git diff`
+- `@council #bug 偶现登录态丢失，帮忙定位并修复`
+- `@council-teamwork #方案 跨模块重构权限系统`（联动 `/teamwork` 并行落地）
 
 ## 目录结构
 
 ```text
 council/
-├── SKILL.md                     # 主命令 @council：5 大对抗模式、双引擎分流、对抗铁律
-├── models.json                  # 模型短别名、思考档位与预设阵型（含 max 满血）
+├── SKILL.md                     # 主命令 @council：4 大模式路由、双轨隔离与反内耗原则
+├── models.json                  # Gemini & Codex 别名与预设阵型（默认 inherit 不跨端）
 ├── skills/
 │   └── council-teamwork/
-│       └── SKILL.md             # 第二命令 @council-teamwork：联动 /teamwork 接力入口
-├── references/                  # 五大模式协议与协同协议（按需加载）
-│   ├── mode-plan-debate.md
-│   ├── mode-root-cause.md
-│   ├── mode-req-challenge.md
-│   ├── mode-code-test-split.md
-│   ├── mode-red-blue-review.md
-│   └── teamwork-handoff.md      # /teamwork 双向接力与内嵌纪律协议
+│       └── SKILL.md             # 联动 /teamwork 接力入口
+├── references/                  # 按需加载的 4 大模式协议与交接协议
+│   ├── mode-ideate.md           # 思路优化 / 方案（Karpathy 匿名圆桌）
+│   ├── mode-spec.md             # 出需求（起草 → 审视 → 收敛即停）
+│   ├── mode-build-review.md     # 做需求（方案→编码 ∥ 原始需求→独立单测）+ 盲审
+│   ├── mode-debug.md            # 改 Bug（多切面假设 + 执行证伪）
+│   └── teamwork-handoff.md      # /teamwork 双向接力协议
 └── scripts/
     ├── council_runner.py        # Antigravity run_workflow 粗档位编排器
-    └── external_agent.py        # 外部 ChatGPT/Codex 只读并发桥接（codex exec / paseo）
+    └── external_agent.py        # 外部 Codex 只读并发桥接（支持 macOS PATH 自动探测）
 ```
